@@ -4,5 +4,5 @@ This wiki contains information about the way Geomaniac was created.
 
 ## Contents
 
-- [Map Data](MapData.md) - the method and data sources for constructing the world map SVG from shapefiles
-- [Wikimedia](Wikimedia.md) - the endpoints for obtaining the country metadata from Wikimedia
+- [[Map Data|MapData]] - the method and data sources for constructing the world map SVG from shapefiles
+- [[Wikimedia|Wikimedia]] - the endpoints for obtaining the country metadata from Wikimedia

@@ -4,13 +4,13 @@
 
 This page describes how we fetch data from Wikimedia to display to the user when they're in Review mode, which is meant to provide an overview of the country for learning purposes similar to reading the Wikipedia summary.
 
-> This is different from the curated country metadata used to associate and organize the world countries with their respective territories and continents internally (see [Map Data](MapData.md)).
+> This is different from the curated country metadata used to associate and organize the world countries with their respective territories and continents internally (see [[Map Data|MapData]]).
 
 ## Introduction
 
 There are two distinct methods for accessing data from Wikimedia depending on the intended use: one for retrieving information about articles and another for fetching the actual content of the articles.
 
-1. The QID, which is obtained from Natural Earth data (as obtained with the [Map Data](MapData.md)), serves as an identifier to retrieve article information through the Wikidata Query Service API.
+1. The QID, which is obtained from Natural Earth data (as obtained with the [[Map Data|MapData]]), serves as an identifier to retrieve article information through the Wikidata Query Service API.
 2. Subsequently, the "enwiki" title obtained from the previous step is utilized to fetch the article content from the Wikipedia REST API.
 
 In summary, the process involves obtaining the QID to get the enwiki title, which is then used to retrieve the article content.
