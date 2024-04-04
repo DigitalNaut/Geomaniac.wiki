@@ -2,22 +2,34 @@
 
 ## About
 
-This page describes how we fetch data from Wikimedia to display to the user when they're in Review mode, which is meant to provide an overview of the country for learning purposes similar to reading the Wikipedia summary.
+This page describes how we fetch data from Wikimedia to display to the user when
+they're in Review mode, which is meant to provide an overview of the country for
+learning purposes similar to reading the Wikipedia summary.
 
-> This is different from the curated country metadata used to associate and organize the world countries with their respective territories and continents internally (see [[Map Data|MapData]]).
+> This is different from the curated country metadata used to associate and
+> organize the world countries with their respective territories and continents
+> internally (see [[Map Data|MapData]]).
 
 ## Introduction
 
-There are two distinct methods for accessing data from Wikimedia depending on the intended use: one for retrieving information about articles and another for fetching the actual content of the articles.
+There are two distinct methods for accessing data from Wikimedia depending on
+the intended use: one for retrieving information about articles and another for
+fetching the actual content of the articles.
 
-1. The QID, which is obtained from Natural Earth data (as obtained with the [[Map Data|MapData]]), serves as an identifier to retrieve article information through the Wikidata Query Service API.
-2. Subsequently, the "enwiki" title obtained from the previous step is utilized to fetch the article content from the Wikipedia REST API.
+1. The QID, which is obtained from Natural Earth data (as obtained with the
+   [[Map Data|MapData]]), serves as an identifier to retrieve article
+   information through the Wikidata Query Service API.
+2. Subsequently, the "enwiki" title obtained from the previous step is utilized
+   to fetch the article content from the Wikipedia REST API.
 
-In summary, the process involves obtaining the QID to get the enwiki title, which is then used to retrieve the article content.
+In summary, the process involves obtaining the QID to get the enwiki title,
+which is then used to retrieve the article content.
 
 ## Step 1: Wikidata Query Service
 
-Using the [Wikidata API](https://www.wikidata.org/w/api.php) to get the data from Wikidata, we can provide the known QID to obtain the article metadata in JSON format:
+Using the [Wikidata API](https://www.wikidata.org/w/api.php) to get the data
+from Wikidata, we can provide the known QID to obtain the article metadata in
+JSON format:
 
 `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=sitelinks/urls&sitefilter=enwiki&ids=<qid>`
 
@@ -33,7 +45,7 @@ Using the [Wikidata API](https://www.wikidata.org/w/api.php) to get the data fro
       "sitelinks": {
         "enwiki": {
           "site": "enwiki",
-          "title": "Syria",  // <- "enwiki.title"
+          "title": "Syria", // <- "enwiki.title"
           "badges": [],
           "url": "https://en.wikipedia.org/wiki/Syria"
         }
@@ -48,7 +60,9 @@ Using the [Wikidata API](https://www.wikidata.org/w/api.php) to get the data fro
 
 ## Step 2: Wikipedia API
 
-Using the [Wikidata REST API](https://en.wikipedia.org/api/rest_v1/), we can provide the previous `enwiki.title` from the JSON response to fetch the content of the article in JSON format:
+Using the [Wikidata REST API](https://en.wikipedia.org/api/rest_v1/), we can
+provide the previous `enwiki.title` from the JSON response to fetch the content
+of the article in JSON format:
 
 `https://en.wikipedia.org/api/rest_v1/page/summary/<enwiki.title>`
 
@@ -107,9 +121,12 @@ Using the [Wikidata REST API](https://en.wikipedia.org/api/rest_v1/), we can pro
 
 </details>
 
-### Alternative: MediaWiki API
+### Wikipedia API
 
-Alternatively, using a [query](https://en.wikipedia.org/w/api.php?action=help&modules=query) on the [MediaWiki API](https://en.wikipedia.org/w/api.php), a more concise version of the data can be obtained:
+Alternatively, using a
+[query](https://en.wikipedia.org/w/api.php?action=help&modules=query) on the
+[MediaWiki API](https://en.wikipedia.org/w/api.php), a more concise version of
+the data can be obtained:
 
 `https://en.wikipedia.org/w/api.php?format=json&action=query&prop=pageimages|extracts&exintro&piprop=thumbnail&redirects=1&origin=*&titles=<enwiki.title>`
 
