@@ -35,7 +35,7 @@ steps:
 - In the `Console` tab, run the command
 
 ```bash
--clip bbox=-180,-83,180,83 remove-slivers -explode -simplify weighted keep-shapes 10% -clean -proj merc -dissolve GEOUNIT copy-fields=SOVEREIGNT,SOV_A3,ADM0_DIF,ADMIN,ADM0_A3,GEOU_DIF,GEOUNIT,GU_A3,MAPCOLOR7,CONTINENT,SUBREGION,MIN_ZOOM,MIN_LABEL,MAX_LABEL,scalerank,LABEL_X,LABEL_Y,WIKIDATAID,ISO_A2_EH -sort 'SOVEREIGNT' -o features-data.json format=json -o world-map-mercator.svg id-field=GU_A3 format=svg
+-clip bbox=-180,-84,180,84 remove-slivers -explode -simplify weighted keep-shapes 10% -clean -proj merc -dissolve GEOUNIT copy-fields=SOVEREIGNT,SOV_A3,ADM0_DIF,ADMIN,ADM0_A3,GEOU_DIF,GEOUNIT,GU_A3,MAPCOLOR7,CONTINENT,SUBREGION,MIN_ZOOM,MIN_LABEL,MAX_LABEL,scalerank,LABEL_X,LABEL_Y,WIKIDATAID,ISO_A2_EH -sort 'SOVEREIGNT' -o features-data.json format=json -o world-map-mercator.svg id-field=GU_A3 format=svg
 ```
 
 This will:
